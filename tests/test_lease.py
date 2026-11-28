@@ -1,8 +1,6 @@
 """Leases for several workers on one runs/ directory: one owner per task, stale leases taken over, failures
 counted and the task skipped after the limit, and two workers finishing the stage-0 queue together."""
 import os
-from pathlib import Path
-import threading
 import time
 
 from conftest import make_dataset, smoke_overrides

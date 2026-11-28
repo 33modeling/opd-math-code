@@ -7,7 +7,6 @@ Usage: python scripts/h100/rl_check.py [config]   (run.sh rl-check)
 """
 import json
 import sys
-from pathlib import Path
 
 from mcopd.experiment import Context, final_stage0, load_config
 from mcopd.util import read_jsonl

@@ -31,7 +31,7 @@ import time
 from . import gates as G
 from .data import Dataset
 from .records import read_rows
-from .util import CODE_UNITS, MATH_UNITS, domain_of, length_group, read_json, sha256_file, shuffled, stable_seed, \
+from .util import domain_of, length_group, read_json, sha256_file, shuffled, stable_seed, \
     write_json
 
 CONDITIONS = ("T-def", "T-conv", "T-priv")

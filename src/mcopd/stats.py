@@ -76,10 +76,6 @@ def t_ppf(p, df):
     return (low + high) / 2
 
 
-def normal_cdf(z):
-    return 0.5 * math.erfc(-z / math.sqrt(2))
-
-
 def nct_sf(c, df, ncp, points=20001):
     """P(T' > c) for the noncentral t with df and noncentrality ncp: T' = (Z + ncp) / S, S = sqrt(chi2_df / df).
     Integrates P(Z > c s - ncp) over the density of S with Simpson's rule."""

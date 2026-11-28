@@ -33,7 +33,7 @@ import random
 import re
 import urllib.request
 
-from .util import CODE_UNITS, EVAL_SETS, MATH_UNITS, T10, domain_of, draw, now, read_json, sha256_file, \
+from .util import EVAL_SETS, MATH_UNITS, T10, domain_of, draw, now, read_json, sha256_file, \
     sha256_json, stable_seed, write_json
 
 HF_DEFAULT = "https://huggingface.co"

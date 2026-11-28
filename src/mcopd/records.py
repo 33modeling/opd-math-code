@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gzip
+import os
 import json
 from pathlib import Path
 
@@ -23,11 +24,6 @@ def response_rows(texts, problems, *, response_ids, truncated, executor=None, ex
             row.update(extras[k])
         rows.append(row)
     return rows
-
-
-def response_row(text, problem, *, response_ids, truncated, executor=None, extra=None):
-    return response_rows([text], [problem], response_ids=[response_ids], truncated=[truncated], executor=executor,
-                         extras=[extra] if extra else None)[0]
 
 
 def summarize(rows):
@@ -71,18 +67,10 @@ def summarize_eval(rows):
     return {"combined": combined, "per_set": per_set}
 
 
-def item_accuracy(rows, key="lenient"):
-    """{(set, id): mean over samples} for the item bootstrap."""
-    out = {}
-    for r in rows:
-        out.setdefault((r["set"], r["id"]), []).append(r[key] if r[key] is not None else 0.)
-    return {k: sum(v) / len(v) for k, v in out.items()}
-
-
 def write_rows(path, rows):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
+    tmp = path.with_name(path.name + f".tmp{os.getpid()}")  # workers may write one cache file at once
     with gzip.open(tmp, "wt", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
